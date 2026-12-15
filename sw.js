@@ -1,12 +1,14 @@
-const CACHE_NAME = "tet-prep-hub-v2";
+const CACHE_NAME = "tet-prep-hub-v3";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./css/styles.css",
   "./js/app.js",
   "./data/subjects_index.json",
-  "./manifest.json",
-  "./icon.svg"
+  "./manifest.json?v=3",
+  "./logo.svg?v=3",
+  "./favicon.ico?v=3",
+  "./favicon.png?v=3"
 ];
 
 self.addEventListener("install", (event) => {
