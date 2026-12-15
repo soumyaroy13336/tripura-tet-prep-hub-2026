@@ -79,7 +79,7 @@
     document.getElementById("subjectNav").classList.add("hidden");
     document.getElementById("backDashBtn").classList.add("hidden");
     document.getElementById("headerTitle").textContent = "Tripura TET Prep Hub";
-    document.getElementById("headerSubtitle").textContent = "Asiatic Institute • Multi-Subject Exam Portal 2026";
+    document.getElementById("headerSubtitle").textContent = "Multi-Subject Exam Portal 2026";
     renderDashboard();
   }
 
