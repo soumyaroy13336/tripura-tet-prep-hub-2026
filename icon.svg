@@ -1,6 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <rect width="128" height="128" rx="24" fill="#0f172a"/>
-  <rect x="10" y="10" width="108" height="108" rx="18" fill="none" stroke="#eab308" stroke-width="4"/>
-  <text x="64" y="58" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="30" fill="#facc15">TET-II</text>
-  <text x="64" y="88" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="18" fill="#f8fafc">HISTORY</text>
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e3a8a"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#bgGrad)"/>
+  <path d="M64 14 L106 30 V62 C106 88 87 107 64 115 C41 107 22 88 22 62 V30 Z" fill="none" stroke="url(#goldGrad)" stroke-width="3.5" opacity="0.9"/>
+  <!-- Open Book -->
+  <path d="M36 52 C46 48 56 50 64 55 C72 50 82 48 92 52 V82 C82 78 72 80 64 85 C56 80 46 78 36 82 Z" fill="#f8fafc" opacity="0.96"/>
+  <path d="M64 55 V85" stroke="#1e3a8a" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M43 60 H57 M43 67 H57 M43 74 H54" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+  <path d="M71 60 H85 M71 67 H85 M74 74 H85" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+  <!-- Academic Star / Torch -->
+  <path d="M64 25 L67.5 33 L76 34 L69.5 39.5 L71 48 L64 43.5 L57 48 L58.5 39.5 L52 34 L60.5 33 Z" fill="url(#goldGrad)"/>
 </svg>
