@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <meta name="description" content="Tripura TET-II History Marathon 2026 — Interactive Study Notes, Flashcards & Quiz App by Kanu Sir" />
+  <title>Tripura TET-II History 2026 — Study & Quiz App</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">TET-II</div>
+        <div>
+          <h1>History Marathon 2026</h1>
+          <p>By Kanu Sir • Asiatic Institute • 1,273 Q&amp;As</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="installBtn" class="btn btn-accent hidden" title="Install App">📲 Install</button>
+        <button id="themeToggle" class="btn btn-icon" title="Toggle Dark/Light Mode" aria-label="Toggle Theme">🌙</button>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="notes" role="tab">📖 Notes</button>
+      <button class="tab" data-tab="flashcards" role="tab">🃏 Flashcards</button>
+      <button class="tab" data-tab="quiz" role="tab">🎯 Quiz</button>
+      <button class="tab" data-tab="progress" role="tab">🔖 Saved &amp; Progress</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- STATS BAR -->
+    <section class="stats-strip" id="statsStrip">
+      <div class="stat-pill"><span class="stat-val" id="statTotal">0</span><span class="stat-lbl">Total Q&amp;As</span></div>
+      <div class="stat-pill"><span class="stat-val" id="statMastered">0</span><span class="stat-lbl">Mastered</span></div>
+      <div class="stat-pill"><span class="stat-val" id="statBookmarks">0</span><span class="stat-lbl">Bookmarked</span></div>
+      <div class="stat-pill"><span class="stat-val" id="statQuizBest">—</span><span class="stat-lbl">Last Quiz</span></div>
+    </section>
+
+    <!-- TAB 1: NOTES -->
+    <section id="tab-notes" class="tab-panel active">
+      <div class="controls-card">
+        <div class="search-row">
+          <input type="search" id="searchInput" placeholder="🔍 প্রশ্ন বা উত্তর খুঁজুন (Search Bengali / English)..." autocomplete="off" />
+        </div>
+        <div class="filter-row">
+          <select id="partSelect" aria-label="Select Part">
+            <option value="ALL">All Parts (সকল অধ্যায়)</option>
+          </select>
+          <select id="sectionSelect" aria-label="Select Section">
+            <option value="ALL">All Sections</option>
+          </select>
+        </div>
+        <div class="chip-row">
+          <button class="chip active" data-filter="all">All</button>
+          <button class="chip" data-filter="starred">★ Sir's Highlighted</button>
+          <button class="chip" data-filter="bookmarked">🔖 Bookmarked</button>
+          <button class="chip" id="hideAnswersBtn">👁️ Hide Answers</button>
+        </div>
+      </div>
+
+      <div id="notesMeta" class="notes-meta"></div>
+      <div id="tablesContainer"></div>
+      <div id="notesList" class="notes-list"></div>
+    </section>
+
+    <!-- TAB 2: FLASHCARDS -->
+    <section id="tab-flashcards" class="tab-panel">
+      <div class="controls-card">
+        <div class="filter-row">
+          <select id="fcPartSelect" aria-label="Flashcard Part">
+            <option value="ALL">All Parts</option>
+            <option value="BOOKMARKS">🔖 Bookmarked Only</option>
+            <option value="STARRED">★ Sir's Highlighted Only</option>
+          </select>
+          <button id="fcShuffleBtn" class="btn btn-secondary">🔀 Shuffle</button>
+        </div>
+      </div>
+
+      <div class="fc-stage">
+        <div class="fc-counter" id="fcCounter">0 / 0</div>
+        <div class="flashcard" id="flashcard" tabindex="0" role="button" aria-label="Flip flashcard">
+          <div class="fc-face fc-front">
+            <span class="fc-badge" id="fcSection">Section</span>
+            <p class="fc-question" id="fcQuestion">Loading...</p>
+            <span class="fc-hint">Click or press Space to flip</span>
+          </div>
+          <div class="fc-face fc-back">
+            <span class="fc-badge">Answer</span>
+            <p class="fc-answer" id="fcAnswer">...</p>
+            <p class="fc-note hidden" id="fcNote"></p>
+          </div>
+        </div>
+        <div class="fc-actions">
+          <button id="fcPrevBtn" class="btn btn-secondary">← Prev</button>
+          <button id="fcBookmarkBtn" class="btn btn-outline">🔖 Save</button>
+          <button id="fcMasterBtn" class="btn btn-success">✓ Mastered</button>
+          <button id="fcNextBtn" class="btn btn-primary">Next →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: QUIZ -->
+    <section id="tab-quiz" class="tab-panel">
+      <div id="quizSetup" class="controls-card quiz-setup">
+        <h2>🎯 Practice MCQ Quiz</h2>
+        <p class="muted">বোর্ডের প্রশ্নোত্তর থেকে স্বয়ংক্রিয়ভাবে তৈরি মাল্টিপল-চয়েস টেস্ট</p>
+        <div class="filter-row">
+          <select id="quizPartSelect" aria-label="Quiz Part">
+            <option value="ALL">All Parts (Mixed Marathon)</option>
+          </select>
+          <select id="quizCountSelect" aria-label="Number of Questions">
+            <option value="10">10 Questions</option>
+            <option value="20" selected>20 Questions</option>
+            <option value="30">30 Questions</option>
+            <option value="50">50 Questions</option>
+          </select>
+        </div>
+        <button id="startQuizBtn" class="btn btn-primary btn-lg">Start Quiz 🚀</button>
+      </div>
+
+      <div id="quizActive" class="quiz-active hidden">
+        <div class="quiz-header">
+          <span id="quizProgress">Question 1 / 20</span>
+          <span id="quizScoreLive">Score: 0</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="quizProgressBar"></div></div>
+        <div class="quiz-card">
+          <div class="quiz-meta" id="quizMeta"></div>
+          <h3 id="quizQuestion"></h3>
+          <div class="quiz-options" id="quizOptions"></div>
+          <div class="quiz-feedback hidden" id="quizFeedback"></div>
+          <div class="quiz-nav">
+            <button id="quizNextBtn" class="btn btn-primary hidden">Next Question →</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="quizResult" class="controls-card quiz-result hidden">
+        <h2>🎉 Quiz Completed!</h2>
+        <div class="result-score" id="resultScore">0 / 20</div>
+        <p id="resultMsg"></p>
+        <div class="result-actions">
+          <button id="retryQuizBtn" class="btn btn-primary">Play Again</button>
+          <button id="newQuizBtn" class="btn btn-secondary">Change Topic</button>
+        </div>
+        <div id="wrongReview" class="wrong-review"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: BOOKMARKS & PROGRESS -->
+    <section id="tab-progress" class="tab-panel">
+      <div class="controls-card">
+        <div class="progress-header">
+          <h2>📊 Chapter-wise Mastery</h2>
+          <button id="resetProgressBtn" class="btn btn-danger-outline">Reset Progress</button>
+        </div>
+        <div id="partProgressList" class="part-progress-list"></div>
+      </div>
+      <div class="controls-card">
+        <h2>🔖 Bookmarked Questions (<span id="bmCountHeader">0</span>)</h2>
+        <div id="bookmarksList" class="notes-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="data/history_data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
