@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="url(#g1)"/>
+  <!-- Graduation Cap -->
+  <polygon points="64,22 108,42 64,62 20,42" fill="url(#g2)"/>
+  <path d="M38 51 V71 C38 80 50 86 64 86 C78 86 90 80 90 71 V51 L64 63 Z" fill="#f8fafc" opacity="0.95"/>
+  <!-- Tassel -->
+  <path d="M102 45 V74" stroke="#fde047" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="102" cy="77" r="4.5" fill="#f59e0b"/>
+  <!-- Check / Excellence Badge -->
+  <circle cx="64" cy="99" r="13" fill="#10b981"/>
+  <path d="M58 99 L62.5 103.5 L71 94.5" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
