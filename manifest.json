@@ -1,7 +1,7 @@
 {
-  "name": "Tripura TET-II History Marathon 2026",
-  "short_name": "TET-II History",
-  "description": "Interactive Study Notes, Flashcards & MCQ Quiz App — By Kanu Sir",
+  "name": "Tripura TET Exam Prep Hub 2026",
+  "short_name": "TET Prep Hub",
+  "description": "Formal Multi-Subject Study Notes, Flashcards & Mock Test PWA for Tripura TET-I & TET-II (10,376+ Questions)",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#0f172a",
