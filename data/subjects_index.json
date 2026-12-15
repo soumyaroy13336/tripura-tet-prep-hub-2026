@@ -1,0 +1,99 @@
+{
+  "title": "Tripura TET Exam Prep Hub 2026",
+  "subtitle": "Asiatic Institute of Competitive Studies • Complete Multi-Subject Study & Mock Test Portal",
+  "totalSubjects": 7,
+  "totalQuestions": 10376,
+  "subjects": [
+    {
+      "id": "history",
+      "name": "History",
+      "nameBn": "ইতিহাস",
+      "paper": "TET-II",
+      "icon": "🏛️",
+      "color": "#1e3a8a",
+      "mode": "qa",
+      "desc": "Complete Ancient, Medieval & Modern History Q&A Marathon (231 Pages)",
+      "pages": 231,
+      "partsCount": 22,
+      "totalQuestions": 3626
+    },
+    {
+      "id": "cdp",
+      "name": "Child Development & Pedagogy",
+      "nameBn": "শিশু বিকাশ ও শিক্ষণবিজ্ঞান",
+      "paper": "TET-II",
+      "icon": "🧠",
+      "color": "#7c3aed",
+      "mode": "oneliner",
+      "desc": "Growth, Learning Theories, Inclusive Education & Pedagogy One-Liners",
+      "pages": 270,
+      "partsCount": 29,
+      "totalQuestions": 1996
+    },
+    {
+      "id": "polity",
+      "name": "Social & Political Life (Polity)",
+      "nameBn": "ভারতীয় সংবিধান ও রাষ্ট্রনীতি",
+      "paper": "TET-II",
+      "icon": "⚖️",
+      "color": "#0f766e",
+      "mode": "oneliner",
+      "desc": "Indian Constitution, Democracy, Governance & Diversity One-Liners",
+      "pages": 162,
+      "partsCount": 18,
+      "totalQuestions": 1243
+    },
+    {
+      "id": "geography",
+      "name": "Geography",
+      "nameBn": "ভূগোল",
+      "paper": "TET-II",
+      "icon": "🌍",
+      "color": "#0369a1",
+      "mode": "oneliner",
+      "desc": "Physical, Indian & Human Geography One-Liners",
+      "pages": 126,
+      "partsCount": 18,
+      "totalQuestions": 1425
+    },
+    {
+      "id": "bengali",
+      "name": "Bengali & Pedagogy",
+      "nameBn": "বাংলা ও শিক্ষণবিজ্ঞান",
+      "paper": "TET-I",
+      "icon": "✍️",
+      "color": "#b45309",
+      "mode": "oneliner",
+      "desc": "Comprehension, Grammar & Bengali Language Pedagogy One-Liners",
+      "pages": 128,
+      "partsCount": 5,
+      "totalQuestions": 1347
+    },
+    {
+      "id": "english_pedagogy",
+      "name": "English Pedagogy",
+      "nameBn": "ইংরেজি শিক্ষণবিজ্ঞান",
+      "paper": "TET-I / II",
+      "icon": "📖",
+      "color": "#be123c",
+      "mode": "oneliner",
+      "desc": "Language Acquisition, LSRW Skills, Methods & Evaluation One-Liners",
+      "pages": 42,
+      "partsCount": 1,
+      "totalQuestions": 448
+    },
+    {
+      "id": "sst_pedagogy",
+      "name": "Social Studies Pedagogy",
+      "nameBn": "সমাজবিদ্যা শিক্ষণবিজ্ঞান",
+      "paper": "TET-II",
+      "icon": "🧭",
+      "color": "#15803d",
+      "mode": "oneliner",
+      "desc": "Concept, Nature, Teaching Methods & Evaluation in Social Studies",
+      "pages": 21,
+      "partsCount": 1,
+      "totalQuestions": 291
+    }
+  ]
+}
