@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://soumyaroy13336.github.io/tripura-tet2-history-2026/sitemap.xml
+Sitemap: https://soumyaroy13336.github.io/tripura-tet-prep-hub-2026/sitemap.xml
